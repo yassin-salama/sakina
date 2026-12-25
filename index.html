@@ -563,9 +563,9 @@ const AYAT = [
   "use strict";
 
   var HADITHS = (typeof HADITHS_A !== "undefined" ? HADITHS_A : []).concat(typeof HADITHS_B !== "undefined" ? HADITHS_B : []);
-  var AYAT = (typeof AYAT_DATA !== "undefined" ? AYAT_DATA : (typeof AYAT !== "undefined" ? AYAT : []));
+  var AYAT_LIST = (typeof AYAT_DATA !== "undefined" ? AYAT_DATA : (typeof AYAT !== "undefined" ? AYAT : []));
   var AYAT_THEMES = [];
-  AYAT.forEach(function (x) { if (AYAT_THEMES.indexOf(x.th) === -1) AYAT_THEMES.push(x.th); });
+  AYAT_LIST.forEach(function (x) { if (AYAT_THEMES.indexOf(x.th) === -1) AYAT_THEMES.push(x.th); });
 
   var HADITH_THEMES = [];
   HADITHS.forEach(function (h) { if (HADITH_THEMES.indexOf(h.th) === -1) HADITH_THEMES.push(h.th); });
@@ -716,7 +716,7 @@ const AYAT = [
     var listEl = v.querySelector("#alist");
     var countEl = v.querySelector("#acount");
     function paint(th) {
-      var items = AYAT.filter(function (x) { return !th || x.th === th; });
+      var items = AYAT_LIST.filter(function (x) { return !th || x.th === th; });
       countEl.textContent = items.length + " آية" + (th ? " في " + th : "");
       listEl.innerHTML = items.map(function (x, i) {
         return '<article class="item ayat-item hadith" style="animation-delay:' + Math.min(i * 0.03, 0.45).toFixed(2) + 's">' +
